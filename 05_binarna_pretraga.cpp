@@ -2,18 +2,16 @@
 #include <vector>
 
 // Primjer: baza, sredina i pogodak su vec napisani.
-// Samostalno: izaberi polovinu sortiranog vektora u kojoj broj moze biti.
+// Samostalno: svaki put odbaci polovinu u kojoj broj ne moze biti.
 bool pretragaPomocna(const std::vector<int>& v, const int trazeni,
                     const int lijevo, const int desno) {
     if (lijevo > desno) return false;
     const int sredina = lijevo + (desno - lijevo) / 2;
     if (v[sredina] == trazeni) return true;
     if (trazeni < v[sredina]) {
-        // TODO: pretrazi lijevu polovinu bez srednjeg elementa.
-        return false;
+        return pretragaPomocna(v, trazeni, lijevo, sredina - 1);
     }
-    // TODO: pretrazi desnu polovinu bez srednjeg elementa.
-    return false;
+    return pretragaPomocna(v, trazeni, sredina + 1, desno);
 }
 
 bool sadrzi(const std::vector<int>& v, const int trazeni) {
