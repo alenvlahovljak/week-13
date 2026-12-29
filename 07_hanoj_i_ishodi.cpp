@@ -21,7 +21,8 @@ void ispisiIshode(const int preostalo, const std::string& prefiks) {
         std::cout << prefiks << '\n';
         return;
     }
-    // TODO: pozovi se za prefiks + '0' i za prefiks + '1'.
+    ispisiIshode(preostalo - 1, prefiks + '0');
+    ispisiIshode(preostalo - 1, prefiks + '1');
 }
 int main() {
     hanoj(2, 'A', 'C', 'B');
