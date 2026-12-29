@@ -7,16 +7,13 @@ long long stepenIterativno(const int baza, const int eksponent) {
 }
 // Samostalno: obicno stepenovanje za nenegativan eksponent.
 long long stepen(const int baza, const int eksponent) {
-    // TODO: za eksponent 0 vrati 1; inace baza * stepen(baza, eksponent - 1).
-    (void)baza;
-    (void)eksponent;
-    return 0;
+    if (eksponent <= 0) return 1;
+    return baza * stepen(baza, eksponent - 1);
 }
 // Samostalno: Euklidov algoritam za nenegativne a i b.
 int nzd(const int a, const int b) {
-    // TODO: baza je b == 0; inace se pozivaju b i a % b.
-    (void)b;
-    return a;
+    if (b == 0) return a;
+    return nzd(b, a % b);
 }
 int main() {
     std::cout << stepenIterativno(2, 10) << ' ' << stepen(2, 10) << ' '
