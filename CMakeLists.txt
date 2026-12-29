@@ -6,3 +6,4 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(01_zbir_i_stek 01_zbir_i_stek.cpp)
+add_executable(02_cifre_i_binarno 02_cifre_i_binarno.cpp)
