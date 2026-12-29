@@ -6,14 +6,17 @@ int brojCifara(const int n) {
 }
 // Samostalno: zadnja cifra + zbir preostalih cifara.
 int zbirCifara(const int n) {
-    // TODO: baza za jednocifren broj; zatim n % 10 i n / 10.
-    (void)n;
-    return 0;
+    if (n < 10) return n;
+    return n % 10 + zbirCifara(n / 10);
 }
-// Samostalno: ispisi binarni zapis nenegativnog broja.
+// Samostalno: vise cifre se ispisuju pri povratku iz poziva.
 void ispisiBinarno(const int n) {
-    // TODO: za n < 2 ispisi n; inace prvo obradi n / 2, pa ispisi n % 2.
-    (void)n;
+    if (n < 2) {
+        std::cout << n;
+        return;
+    }
+    ispisiBinarno(n / 2);
+    std::cout << n % 2;
 }
 int main() {
     std::cout << brojCifara(472) << ' ' << brojCifara(0) << '\n';
