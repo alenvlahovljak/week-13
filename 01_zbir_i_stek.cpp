@@ -13,14 +13,14 @@ void dvijeFaze(const int n) {
 }
 // Samostalno: 1^2 + 2^2 + ... + n^2.
 int zbirKvadrata(const int n) {
-    // TODO: kada je zbir 0? Dodaj n*n na rezultat manjeg problema.
-    (void)n;
-    return 0;
+    if (n <= 0) return 0;
+    return n * n + zbirKvadrata(n - 1);
 }
-// Samostalno: ispisi 1 2 3 za n = 3.
+// Samostalno: ispis nakon poziva izlazi u rastucem redoslijedu.
 void ispisiPoslije(const int n) {
-    // TODO: bazni slucaj, poziv s n - 1, zatim ispis n.
-    (void)n;
+    if (n <= 0) return;
+    ispisiPoslije(n - 1);
+    std::cout << n << ' ';
 }
 int main() {
     std::cout << zbirDo(3) << '\n';
