@@ -9,19 +9,15 @@ int zbirNiza(const int niz[], const int velicina) {
 
 // Samostalno: obradi prvi znak, pa ostatak stringa.
 int brojPojavljivanja(const std::string& s, const char znak) {
-    // TODO: prazan string je baza; uporedi s[0] i obradi s.substr(1).
-    (void)s;
-    (void)znak;
-    return 0;
+    if (s.empty()) return 0;
+    return (s[0] == znak ? 1 : 0) + brojPojavljivanja(s.substr(1), znak);
 }
 
-// Samostalno: uporedi prvi i zadnji znak, pa provjeri sredinu.
+// Samostalno: uporedi krajeve, pa rekurzivno provjeri sredinu.
 bool jePalindrom(const std::string& s) {
-    // TODO: string duzine 0 ili 1 je palindrom.
-    // TODO: ako se prvi i zadnji znak razlikuju, vrati false.
-    // TODO: inace provjeri sredinu pomocu s.substr(1, s.size() - 2).
-    (void)s;
-    return false;
+    if (s.size() <= 1) return true;
+    if (s.front() != s.back()) return false;
+    return jePalindrom(s.substr(1, s.size() - 2));
 }
 
 int main() {
