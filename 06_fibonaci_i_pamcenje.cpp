@@ -3,9 +3,8 @@
 
 // Samostalno: prve dvije vrijednosti su F(0) = 0 i F(1) = 1.
 int fibonaci(const int n) {
-    // TODO: za n <= 1 vrati n; inace saberi prethodne dvije vrijednosti.
-    (void)n;
-    return 0;
+    if (n <= 1) return n;
+    return fibonaci(n - 1) + fibonaci(n - 2);
 }
 
 // Primjer: zapamti vec izracunatu vrijednost umjesto ponovnog racunanja.
